@@ -67,6 +67,7 @@ model Restaurant {
   createdAt   DateTime @default(now()) @map("created_at")
 
   manager     RestaurantManager?
+  delivaryAgent DeliveryAgent[]
   categories  FoodCategory[]
   orders      Order[]
   reviews     Review[]
@@ -297,16 +298,19 @@ enum PaymentStatus {
 }
 
 model DeliveryAgent {
-  id              Int      @id @default(autoincrement())
-  userId          Int      @unique @map("user_id")
-  vehicleType     String?  @map("vehicle_type")
-  isAvailable     Boolean  @default(true) @map("is_available")
-  currentLat      Decimal? @map("current_lat") @db.Decimal(10, 7)
-  currentLng      Decimal? @map("current_lng") @db.Decimal(10, 7)
-  
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  assignments     DeliveryAssignment[]
+  id           Int      @id @default(autoincrement())
+  userId       Int      @unique @map("user_id")
+  restaurantId Int      @map("restaurant_id")
+  vehicleType  String?  @map("vehicle_type")
+  isAvailable  Boolean  @default(true) @map("is_available")
+  currentLat   Decimal? @map("current_lat") @db.Decimal(10, 7)
+  currentLng   Decimal? @map("current_lng") @db.Decimal(10, 7)
 
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  assignments  DeliveryAssignment[]
+
+  @@index([restaurantId])
   @@map("delivery_agents")
 }
 

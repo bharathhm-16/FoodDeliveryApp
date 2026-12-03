@@ -34,6 +34,10 @@ import {
   addManager,
   updateManager
 } from '../controllers/adminController.js';
+import {
+  addDeliveryAgent,
+  getManagerAgents
+}from '../controllers/deliveryAgentController.js';
 
 import {
   addReview,
@@ -149,6 +153,12 @@ router.post(
   verifyToken,
   verifyRole(['RESTAURANT_MANAGER', 'ADMIN']),
   addMenuItem
+);
+router.post(
+  '/manager/agents',
+  verifyToken,
+  verifyRole(['RESTAURANT_MANAGER']),
+  getManagerAgents
 );
 
 // ==========================================
