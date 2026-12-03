@@ -154,13 +154,20 @@ router.post(
   verifyRole(['RESTAURANT_MANAGER', 'ADMIN']),
   addMenuItem
 );
+
 router.post(
+  '/manager/agents',
+  verifyToken,
+  verifyRole(['RESTAURANT_MANAGER']),
+  addDeliveryAgent
+);
+
+router.get(
   '/manager/agents',
   verifyToken,
   verifyRole(['RESTAURANT_MANAGER']),
   getManagerAgents
 );
-
 // ==========================================
 // DELIVERY AGENT ROUTES
 // ==========================================
